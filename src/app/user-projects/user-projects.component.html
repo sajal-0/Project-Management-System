@@ -1,0 +1,124 @@
+<div class="container mt-5 position-relative">
+  <!-- Profile Icon -->
+  <div class="position-absolute top-0 end-0 mt-2 me-2">
+    <a routerLink="/user/profile">
+      <img src="assets/profile-icon.png" alt="Profile" class="rounded-circle border"
+        style="width:40px; height:40px; cursor:pointer;" title="Go to Profile" />
+    </a>
+  </div>
+
+  <h3 class="mb-4 text-center text-primary">📌 User Projects</h3>
+
+  <!-- Add New Project Button -->
+  <div class="text-end mb-3">
+    <button class="btn btn-success" (click)="showCreateForm()" *ngIf="!creating">
+      ➕ Add New Project
+    </button>
+  </div>
+
+  <!-- Create Project Form -->
+  <div *ngIf="creating" class="card shadow-sm p-4 mb-4">
+    <h4 class="mb-3 text-success">Create New Project</h4>
+    <form (ngSubmit)="createProject()">
+      <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input [(ngModel)]="newProject.name" name="name" required class="form-control"
+          placeholder="Enter project name" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description:</label>
+        <input [(ngModel)]="newProject.description" name="description" required class="form-control"
+          placeholder="Enter project description" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Category:</label>
+        <input [(ngModel)]="newProject.category" name="category" required class="form-control"
+          placeholder="Enter project category" />
+      </div>
+
+
+      <button type="submit" class="btn btn-success me-2">✅ Create</button>
+      <button type="button" class="btn btn-secondary" (click)="creating=false">❌ Cancel</button>
+
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+        {{ errorMessage }}
+      </div>
+    </form>
+  </div>
+
+  <!-- Projects Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Admin Comment</th>
+          <th>Category</th>
+
+          <!-- <th>Created At</th> -->
+          <th style="width: 200px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let project of projects">
+          <td>{{ project.id }}</td>
+          <td>
+            <span *ngIf="editingProject?.id !== project.id">{{ project.name }}</span>
+            <input *ngIf="editingProject?.id === project.id" [(ngModel)]="editProjectData.name"
+              name="editName{{project.id}}" class="form-control" />
+          </td>
+          <td>
+            <span *ngIf="editingProject?.id !== project.id">{{ project.description }}</span>
+            <input *ngIf="editingProject?.id === project.id" [(ngModel)]="editProjectData.description"
+              name="editDesc{{project.id}}" class="form-control" />
+          </td>
+          <td>
+            <span [ngClass]="{
+              'badge bg-success': project.status === 'APPROVED',
+              'badge bg-danger': project.status === 'REJECTED',
+              'badge bg-secondary': project.status === 'PENDING'
+            }">
+              {{ project.status }}
+            </span>
+          </td>
+          <td>
+            <span>{{ project.comments || 'No comments yet' }}</span>
+          </td>
+          <td>
+            <span *ngIf="editingProject?.id !== project.id">{{ project.category }}</span>
+            <input *ngIf="editingProject?.id === project.id" [(ngModel)]="editProjectData.category"
+              name="editCategory{{project.id}}" class="form-control" />
+          </td>
+
+          <!-- <td>{{ project.createdAt }}</td> -->
+          <td>
+            <!-- Normal mode -->
+            <button *ngIf="editingProject?.id !== project.id" class="btn btn-warning btn-sm me-2"
+              (click)="startEditProject(project)">
+              ✏️ Edit
+            </button>
+
+            <!-- Edit mode -->
+            <button *ngIf="editingProject?.id === project.id" class="btn btn-success btn-sm me-2"
+              (click)="updateProject()">
+              💾 Save
+            </button>
+            <button *ngIf="editingProject?.id === project.id" class="btn btn-secondary btn-sm me-2"
+              (click)="cancelEdit()">
+              ❌ Cancel
+            </button>
+
+            <!-- Delete -->
+            <button class="btn btn-danger btn-sm" (click)="deleteProject(project)">
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

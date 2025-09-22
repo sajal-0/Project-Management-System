@@ -1,0 +1,62 @@
+<div class="container mt-5">
+  <h2 class="mb-4 text-center text-primary">📂 All Projects</h2>
+
+  <!-- Projects Table -->
+  <div *ngIf="projects.length > 0; else noProjects">
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Comment</th>
+            <th style="width: 200px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let project of projects">
+            <td class="text-center">{{ project.userId }}</td>
+            <td>{{ project.name }}</td>
+            <td>{{ project.description }}</td>
+            <td>
+              <input 
+                #commentBox 
+                type="text" 
+                class="form-control" 
+                placeholder="Enter comment"
+              />
+            </td>
+            <td class="text-center">
+              <button 
+                class="btn btn-success btn-sm me-2" 
+                (click)="updateStatus(project.id, 'APPROVED', commentBox.value); commentBox.value=''" 
+                [disabled]="project.status === 'APPROVED'">
+                ✅ Approve
+              </button>
+              <button 
+                class="btn btn-danger btn-sm" 
+                (click)="updateStatus(project.id, 'REJECTED', commentBox.value); commentBox.value=''" 
+                [disabled]="project.status === 'REJECTED'">
+                ❌ Reject
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="actionMessage" class="alert alert-success mt-3 text-center">
+    {{ actionMessage }}
+  </div>
+  <ng-template #noProjects>
+    <div *ngIf="!errorMessage" class="alert alert-warning text-center">
+      No projects found.
+    </div>
+  </ng-template>
+  <div *ngIf="errorMessage" class="alert alert-danger text-center">
+    {{ errorMessage }}
+  </div>
+</div>

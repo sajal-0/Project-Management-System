@@ -1,0 +1,51 @@
+<div class="container mt-5" *ngIf="user">
+  <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+    <h2 class="text-center mb-4 text-primary">👤 User Profile</h2>
+
+    <form [formGroup]="profileForm" (ngSubmit)="onUpdate()">
+      <div class="mb-3">
+        <label class="form-label">Name:</label>
+        <input formControlName="name" type="text" class="form-control" placeholder="Enter your name" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email:</label>
+        <input formControlName="email" type="email" class="form-control" [disabled]="true" placeholder="Email" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Location:</label>
+        <input formControlName="location" type="text" class="form-control" placeholder="Enter location" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Gender:</label>
+        <select formControlName="gender" class="form-select">
+          <option value="">Select</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Mobile Number:</label>
+        <input formControlName="mobileNumber" type="text" class="form-control" placeholder="Enter mobile number" />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="profileForm.invalid">Update Profile</button>
+    </form>
+
+    <!-- Messages -->
+    <div *ngIf="successMessage" class="alert alert-success mt-3 text-center">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3 text-center">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!user" class="alert alert-danger text-center mt-5">
+  User profile not found.
+</div>

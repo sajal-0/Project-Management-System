@@ -1,0 +1,12 @@
+
+<div class="project-details-container" *ngIf="project">
+	<h2>Project Details</h2>
+	<p><strong>ID:</strong> {{ project.id }}</p>
+	<p><strong>Name:</strong> {{ project.name }}</p>
+	<p><strong>Description:</strong> {{ project.description }}</p>
+	<p><strong>Category:</strong> {{ project.category }}</p>
+	<p><strong>Status:</strong> {{ project.status }}</p>
+	<p><strong>Comments:</strong> {{ project.comments }}</p>
+	<p><strong>User ID:</strong> {{ project.userId }}</p>
+</div>
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>

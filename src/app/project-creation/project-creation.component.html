@@ -1,0 +1,21 @@
+
+<div class="project-creation-container">
+	<h2>Create Project</h2>
+	<form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
+		<div>
+			<label>Name:</label>
+			<input formControlName="name" type="text" />
+		</div>
+		<div>
+			<label>Description:</label>
+			<textarea formControlName="description"></textarea>
+		</div>
+		<div>
+			<label>Category:</label>
+			<input formControlName="category" type="text" />
+		</div>
+		<button type="submit" [disabled]="projectForm.invalid">Create Project</button>
+	</form>
+	<div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+	<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>
