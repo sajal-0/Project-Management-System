@@ -1,50 +1,50 @@
-<div class="container d-flex justify-content-center align-items-center vh-100">
+<div class="container d-flex flex-column justify-content-center align-items-center vh-100">
+  <!-- 🚀 Heading and Subtitle -->
+  <div class="text-center mb-4">
+    <h1 class="text-primary">🚀 Project Management System</h1>
+    <p class="text-secondary">Manage, track, and collaborate on your projects with ease.</p>
+  </div>
+
+  <!-- Login Card -->
   <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%;">
-    <h2 class="text-center mb-4 text-primary">User Login</h2>
+    <h2 class="text-center mb-4 text-primary">Login</h2>
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       <div class="mb-3">
-        <label class="form-label">Email:</label>
-        <input 
-          formControlName="email" 
-          type="email" 
-          class="form-control" 
-          placeholder="Enter your email"
-        />
+        <label class="form-label">Email / Username:</label>
+        <input formControlName="emailOrUsername" type="text" class="form-control" placeholder="Enter email or username" />
       </div>
 
       <div class="mb-3">
         <label class="form-label">Password:</label>
-        <input 
-          formControlName="password" 
-          type="password" 
-          class="form-control" 
-          placeholder="Enter your password"
-        />
+        <input formControlName="password" type="password" class="form-control" placeholder="Enter password" />
       </div>
 
-      <button 
-        type="submit" 
-        class="btn btn-primary w-100" 
-        [disabled]="loginForm.invalid"
-      >
+      <div class="mb-3">
+        <label class="form-label">Login as:</label>
+        <select formControlName="role" class="form-select">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">
         Login
       </button>
     </form>
 
     <!-- Messages -->
-    <div *ngIf="successMessage" class="alert alert-success mt-3">
-      {{ successMessage }}
-    </div>
-    <div *ngIf="errorMessage" class="alert alert-danger mt-3">
-      {{ errorMessage }}
-    </div>
+    <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+    <div *ngIf="errorMessage" class="alert alert-danger mt-3">{{ errorMessage }}</div>
 
-    <!-- 🔹 New user link -->
+    <!-- Registration Links -->
     <div class="text-center mt-3">
       <p class="mb-0">
-        New user? <a routerLink="/user/register" class="text-decoration-none">Register here</a>
+        New User? <a routerLink="/user/register" class="text-decoration-none">Register here</a>
       </p>
-    </div>
+      <!-- <p class="mb-0">
+        New Admin? <a routerLink="/admin/register" class="text-decoration-none">Register here</a>
+      </p>
+    </div> -->
   </div>
 </div>

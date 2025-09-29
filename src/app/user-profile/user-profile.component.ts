@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserService } from '../user.service';
 import { UserResponseDto } from '../models/user-response.dto';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-profile',
@@ -14,7 +15,7 @@ export class UserProfileComponent implements OnInit {
   successMessage: string = '';
   errorMessage: string = '';
 
-  constructor(private fb: FormBuilder, private userService: UserService) {
+  constructor(private fb: FormBuilder, private userService: UserService, private router: Router) {
     this.profileForm = this.fb.group({
       name: ['', Validators.required],
       email: [{ value: '', disabled: true }, [Validators.required, Validators.email]],
@@ -25,24 +26,31 @@ export class UserProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Replace with actual user ID from auth/session
-    const userId = 1;
-    this.userService.getUserProfile(userId).subscribe({
-      next: (user: UserResponseDto) => {
-        this.user = user;
-        this.profileForm.patchValue({
-          name: user.name,
-          email: user.email,
-          location: user.location,
-          gender: user.gender,
-          mobileNumber: user.mobileNumber
-        });
-      },
-      error: (err) => {
-        this.errorMessage = err?.error?.message || 'Failed to load profile.';
-      }
-    });
+    // ✅ Get userId from session/local storage
+    const storedId = sessionStorage.getItem('userId') || localStorage.getItem('userId');
+    const userId = storedId ? parseInt(storedId, 10) : 0;
+
+    if (userId) {
+      this.userService.getUserProfile(userId).subscribe({
+        next: (user: UserResponseDto) => {
+          this.user = user;
+          this.profileForm.patchValue({
+            name: user.name,
+            email: user.email,
+            location: user.location,
+            gender: user.gender,
+            mobileNumber: user.mobileNumber
+          });
+        },
+        error: (err) => {
+          this.errorMessage = err?.error?.message || 'Failed to load profile.';
+        }
+      });
+    } else {
+      this.errorMessage = 'No user session found. Please login again.';
+    }
   }
+
 
   onUpdate() {
     if (!this.user) return;
@@ -57,6 +65,11 @@ export class UserProfileComponent implements OnInit {
       next: (res) => {
         this.successMessage = 'Profile updated successfully!';
         this.errorMessage = '';
+
+         // Redirect to dashboard after 1 second
+        setTimeout(() => {
+        this.router.navigate(['/dashboard']);
+      }, 1000);
       },
       error: (err) => {
         this.errorMessage = err?.error?.message || 'Update failed.';

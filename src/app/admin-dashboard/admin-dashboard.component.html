@@ -1,0 +1,33 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+    <!-- Sidebar -->
+    <div class="col-12 col-md-3 col-lg-2 bg-dark text-white d-flex flex-column p-3 shadow">
+      <h4 class="text-center mb-4">📊 Admin Dashboard</h4>
+
+      <button class="btn btn-outline-light mb-3 text-start" (click)="showProfile()">
+        👤 Profile
+      </button>
+
+      <button class="btn btn-outline-light mb-3 text-start" (click)="showProjects()">
+        📂 All Projects
+      </button>
+
+      <div class="mt-auto">
+        <button class="btn btn-danger w-100" (click)="logout()">🚪 Logout</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-12 col-md-9 col-lg-10 p-4">
+      <div class="card shadow-sm h-100 p-3 overflow-auto">
+        <ng-container *ngIf="currentView === 'profile'">
+          <app-admin-profile></app-admin-profile>
+        </ng-container>
+
+        <ng-container *ngIf="currentView === 'projects'">
+          <app-view-all-projects></app-view-all-projects>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ProjectService } from '../project.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-projects',
@@ -9,20 +10,22 @@ import { ProjectService } from '../project.service';
 export class UserProjectsComponent implements OnInit {
   projects: any[] = [];
   userId: number = 0;
+  userName: string = '';
 
   // Form fields
-  newProject = { name: '', description: '' , category: ''};
+  newProject = { name: '', description: '', category: '' };
   creating: boolean = false;
   errorMessage: string = '';
 
   editingProject: any = null;
   editProjectData = { name: '', description: '', category: '' };
 
-  constructor(private projectService: ProjectService) {}
+  constructor(private projectService: ProjectService, private router: Router) {}
 
   ngOnInit() {
     const storedId = localStorage.getItem('userId');
     this.userId = storedId ? parseInt(storedId, 10) : 0;
+    this.userName = localStorage.getItem('userName') || 'User';
     this.loadProjects();
   }
 
@@ -39,6 +42,7 @@ export class UserProjectsComponent implements OnInit {
     }
   }
 
+  // Create Project
   showCreateForm() {
     this.creating = true;
     this.errorMessage = '';
@@ -47,37 +51,39 @@ export class UserProjectsComponent implements OnInit {
 
   createProject() {
     if (!this.newProject.name || !this.newProject.description || !this.newProject.category) {
-      this.errorMessage = 'Name and description are required.';
+      this.errorMessage = 'All fields are required.';
       return;
     }
     this.projectService.createProject(this.userId, this.newProject).subscribe({
-      next: (res) => {
+      next: () => {
         this.creating = false;
         this.loadProjects();
+        this.errorMessage = ''; 
       },
-      error: (err) => {
+      error: () => {
         this.errorMessage = 'Error creating project.';
       }
     });
   }
 
+  // Edit Project
   startEditProject(project: any) {
     this.editingProject = project;
-    this.editProjectData = { name: project.name, description: project.description , category: project.category };
+    this.editProjectData = { ...project };
     this.errorMessage = '';
   }
 
   updateProject() {
     if (!this.editProjectData.name || !this.editProjectData.description || !this.editProjectData.category) {
-      this.errorMessage = 'Name and description are required.';
+      this.errorMessage = 'All fields are required.';
       return;
     }
     this.projectService.updateProject(this.userId, this.editingProject.id, this.editProjectData).subscribe({
-      next: (res) => {
+      next: () => {
         this.editingProject = null;
         this.loadProjects();
       },
-      error: (err) => {
+      error: () => {
         this.errorMessage = 'Error updating project.';
       }
     });
@@ -88,12 +94,11 @@ export class UserProjectsComponent implements OnInit {
     this.errorMessage = '';
   }
 
+  // Delete Project
   deleteProject(project: any) {
     if (confirm('Are you sure you want to delete this project?')) {
       this.projectService.deleteProject(this.userId, project.id).subscribe({
-        next: (res) => {
-          this.loadProjects();
-        },
+        next: () => this.loadProjects(),
         error: (err) => {
           console.error('Delete error:', err);
           this.errorMessage = err?.error?.message || 'Error deleting project.';
@@ -101,5 +106,11 @@ export class UserProjectsComponent implements OnInit {
       });
     }
   }
-}
 
+  // Logout
+  logout() {
+    localStorage.removeItem('userId');
+    localStorage.removeItem('userName');
+    this.router.navigate(['/user/login']);
+  }
+}

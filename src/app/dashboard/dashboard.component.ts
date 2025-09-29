@@ -33,9 +33,5 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  addProject() {
-    // Navigate to project creation or open modal
-    // For now, just log
-    alert('Add Project clicked!');
-  }
+ 
 }

@@ -7,19 +7,16 @@ import { UserRegistrationComponent } from './user-registration/user-registration
 import { UserLoginComponent } from './user-login/user-login.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserProfileComponent } from './user-profile/user-profile.component';
-import { AdminRegistrationComponent } from './admin-registration/admin-registration.component';
-import { AdminLoginComponent } from './admin-login/admin-login.component';
 import { ViewAllProjectsComponent } from './view-all-projects/view-all-projects.component';
 import { ProjectCreationComponent } from './project-creation/project-creation.component';
 import { MyProjectsComponent } from './my-projects/my-projects.component';
 import { ProjectDetailsComponent } from './project-details/project-details.component';
-import { UserListComponent } from './user-list/user-list.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { UserProjectsComponent } from './user-projects/user-projects.component';
 import { HttpClientModule } from '@angular/common/http';
-import { AdminProjectsSummaryComponent } from './admin-projects-summary/admin-projects-summary.component';
-import { MainDashboardComponent } from './main-dashboard/main-dashboard.component';
 import { RouterModule } from '@angular/router';
+import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
+import { AdminProfileComponent } from './admin-profile/admin-profile.component';
 
 @NgModule({
   declarations: [
@@ -27,17 +24,14 @@ import { RouterModule } from '@angular/router';
     UserRegistrationComponent,
     UserLoginComponent,
     UserProfileComponent,
-    AdminRegistrationComponent,
-    AdminLoginComponent,
     ViewAllProjectsComponent,
     ProjectCreationComponent,
     MyProjectsComponent,
     ProjectDetailsComponent,
-    UserListComponent,
-  DashboardComponent,
-  UserProjectsComponent,
-  AdminProjectsSummaryComponent,
-  MainDashboardComponent
+    DashboardComponent,
+    UserProjectsComponent,
+    AdminDashboardComponent,
+    AdminProfileComponent,
   ],
   imports: [
     BrowserModule,
